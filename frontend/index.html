@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f2eee4" />
+  <meta name="description" content="ClarifyPath turns vague project requests into evidence-linked requirements, prioritized questions and editable briefs." />
+  <title>ClarifyPath — The discovery desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>clarify<span>path</span></strong><small>THE DISCOVERY DESK</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-tab="overview"><i class="nav-icon">⌂</i><span>Overview</span></button>
+      <button class="nav-item" data-tab="requirements"><i class="nav-icon">▤</i><span>Requirements</span><b id="nav-requirement-count">—</b></button>
+      <button class="nav-item" data-tab="questions"><i class="nav-icon">◎</i><span>Questions</span><b id="nav-question-count">—</b></button>
+      <button class="nav-item" data-tab="dependencies"><i class="nav-icon">⌘</i><span>Dependencies</span></button>
+      <button class="nav-item" data-tab="brief"><i class="nav-icon">▧</i><span>Project brief</span></button>
+      <button class="nav-item" data-tab="history"><i class="nav-icon">↺</i><span>Change history</span></button>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><div class="privacy-icon">◇</div><strong>Keep the source in view</strong><p>A useful draft can suggest a test. Only the client can approve what counts as done.</p></div>
+        <div class="profile"><div class="avatar">CP</div><div><strong>ClarifyPath</strong><small>Round 2 MVP</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><b>/</b><strong id="breadcrumb-current">Overview</strong></div>
+        <div class="top-actions"><select id="project-switcher" class="project-switcher" aria-label="Open a recent project" hidden><option value="">Recent projects</option></select><span class="engine-pill"><span class="pulse-dot"></span> RULES ENGINE · LOCAL PROCESSING</span><button class="icon-button" id="new-project" title="New project">＋</button><div class="top-avatar">M</div></div>
+      </header>
+
+      <section class="page intro-page" id="intro-page">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE DISCOVERY DESK <span class="version">ROUND 2 · 2026</span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Make the brief<br>before the <em>build.</em></h1>
+            <p class="hero-sub">A practical workspace for turning a client conversation into a decision-ready scope. Keep the original words close, surface the gaps, and agree the tests before work begins.</p>
+            <div class="hero-points"><span><i>✓</i> Source-linked requirements</span><span><i>✓</i> Questions in working order</span><span><i>✓</i> A brief your team can use</span></div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-center"><div class="orbit-spark">✳</div><strong>Clarity</strong><small>by design</small></div><div class="orbit-node node-a">01 <b>Extract</b></div><div class="orbit-node node-b">02 <b>Validate</b></div><div class="orbit-node node-c">03 <b>Clarify</b></div><div class="orbit-node node-d">04 <b>Build</b></div></div>
+        </div>
+        <div class="work-card" id="request-card">
+          <div class="card-heading"><div><div class="step-tag"><span>01</span> 01 / THE ORIGINAL REQUEST</div><h2>Start with what was actually said.</h2><p>Paste the request as received. ClarifyPath will not fill gaps with invented decisions.</p></div><button class="sample-button" id="load-demo">Load a working example</button></div>
+          <div class="form-grid">
+            <label class="field-label" for="project-type">PROJECT TYPE<select id="project-type"><option value="website">Website / Web application</option><option value="mobile_app">Mobile application</option></select></label>
+            <label class="field-label" for="project-title">PROJECT NAME <span class="optional">OPTIONAL</span><input id="project-title" type="text" maxlength="90" placeholder="e.g. Clothing Store Website"></label>
+          </div>
+          <label class="request-label" for="request-text">ORIGINAL PROJECT REQUEST <span id="char-count">0 / 12,000</span></label>
+          <textarea id="request-text" maxlength="12000" placeholder="Example: Build a modern website for my clothing store. Customers should be able to browse products and place orders..." spellcheck="true"></textarea>
+          <div class="request-footer"><div class="privacy-note"><span>◈</span> Your request is processed by this app. No external AI provider is called; the parser runs on this service.</div><button class="primary-button" id="analyze-button"><span>Map this request</span><b>→</b></button></div>
+          <div class="error-banner hidden" id="form-error"></div>
+        </div>
+        <div class="below-grid"><div class="mini-feature"><div class="mini-icon cyan">⌕</div><div><strong>Ground every requirement</strong><p>Exact source phrases stay attached to confirmed and unclear items.</p></div></div><div class="mini-feature"><div class="mini-icon violet">⌁</div><div><strong>Ask in the right order</strong><p>Priority reflects impact, dependencies, uncertainty and blockers.</p></div></div><div class="mini-feature"><div class="mini-icon amber">▤</div><div><strong>Leave with a useful brief</strong><p>Agreed scope is separated from every open decision.</p></div></div></div>
+      </section>
+
+      <section class="page dashboard-page hidden" id="dashboard-page">
+        <div class="dash-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PROJECT WORKSPACE <span class="version" id="revision-pill">REVISION 01</span></div><h1 id="project-heading">Project overview</h1><p id="project-subheading">Your request has been mapped into an editable discovery workspace.</p></div><div class="dash-heading-actions"><button class="secondary-button" id="edit-request">Edit request</button><button class="primary-button small" data-open-tab="brief">View project brief <b>→</b></button></div></div>
+        <div class="metric-grid">
+          <div class="metric-card"><div class="metric-top"><span>REQUIREMENTS FOUND</span><span class="metric-icon blue">▤</span></div><strong id="metric-total">0</strong><small>Extracted from the request</small></div>
+          <div class="metric-card"><div class="metric-top"><span>CONFIRMED</span><span class="metric-icon green">✓</span></div><strong id="metric-confirmed">0</strong><small>Backed by source evidence or answers</small></div>
+          <div class="metric-card"><div class="metric-top"><span>NEEDS CLARITY</span><span class="metric-icon amber">?</span></div><strong id="metric-unclear">0</strong><small>Vague or conflicting wording</small></div>
+          <div class="metric-card"><div class="metric-top"><span>MISSING DECISIONS</span><span class="metric-icon violet">＋</span></div><strong id="metric-missing">0</strong><small>Not stated in the request</small></div>
+        </div>
+        <div class="tab-strip" role="tablist"><button class="tab-button active" data-tab="overview">Overview</button><button class="tab-button" data-tab="requirements">Requirements <span id="tab-req-count">0</span></button><button class="tab-button" data-tab="questions">Questions <span id="tab-question-count">0</span></button><button class="tab-button" data-tab="dependencies">Dependency map</button><button class="tab-button" data-tab="brief">Project brief</button><button class="tab-button" data-tab="history">History</button></div>
+
+        <div class="tab-panel active" id="panel-overview">
+          <div class="overview-grid">
+            <div class="panel-card overview-requirements"><div class="panel-title"><div><span class="panel-kicker">DISCOVERY SNAPSHOT</span><h3>Requirement health</h3></div><button class="text-button" data-open-tab="requirements">View all →</button></div><div class="health-bar" id="health-bar"></div><div class="health-legend" id="health-legend"></div><div class="snapshot-list" id="snapshot-list"></div></div>
+            <div class="panel-card next-question-card"><div class="panel-title"><div><span class="panel-kicker">NEXT BEST ACTION</span><h3>Start with this question</h3></div><span class="priority-pill" id="next-priority">HIGH PRIORITY</span></div><div id="next-question-content" class="next-question-content"></div><button class="primary-button full-button" data-open-tab="questions">Review all questions <b>→</b></button><div class="score-note">Ranked with impact, dependency, uncertainty and blocker coverage.</div></div>
+            <div class="panel-card calibration-card"><div class="panel-title"><div><span class="panel-kicker">IMPROVEMENT 01</span><h3>Adaptive question calibration</h3></div><span class="improvement-status">LIVE</span></div><div class="calibration-comparison" id="calibration-comparison"></div><div class="formula-box"><strong>P(q) = 0.40I + 0.30D + 0.20U + 0.10B</strong><span>I Impact · D Dependency · U Uncertainty · B Blocker coverage</span></div><p class="muted-small">Adaptive order is compared with a stable source-order baseline. The score is a transparent heuristic, not a trained prediction.</p><button class="secondary-button" id="run-calibration">Run 3-scenario comparison →</button><div id="calibration-lab-results" class="calibration-lab-results"></div></div>
+            <div class="panel-card improvements-card"><div class="panel-title"><div><span class="panel-kicker">ROUND 2 DELIVERY</span><h3>Three committed improvements</h3></div><span class="improvement-status">3 BUILT</span></div><div class="improvement-row"><span class="improvement-number">01</span><div><strong>Adaptive question calibration</strong><p>Prioritized ranking vs. static baseline with factor scores.</p></div><span class="check-state">✓</span></div><div class="improvement-row"><span class="improvement-number">02</span><div><strong>Contradiction & scope tracking</strong><p>Preserves answer history and flags changed decisions.</p></div><span class="check-state">✓</span></div><div class="improvement-row"><span class="improvement-number">03</span><div><strong>Templates & acceptance traceability</strong><p>Website and mobile-app templates linked to checks.</p></div><span class="check-state">✓</span></div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-requirements"><div class="section-intro"><div><span class="panel-kicker">SOURCE REGISTER</span><h2>What did the request actually say?</h2><p>Each item keeps its source wording. Draft test notes are separate and wait for client confirmation.</p></div><div class="filter-chips"><button class="filter-chip active" data-filter="all">All</button><button class="filter-chip" data-filter="confirmed">Confirmed</button><button class="filter-chip" data-filter="unclear">Unclear</button><button class="filter-chip" data-filter="missing">Missing</button></div></div><div class="panel-card source-request-card"><div class="panel-title"><div><span class="panel-kicker">ORIGINAL CLIENT WORDING</span><h3>Source request</h3></div><span class="req-category">LATEST VERSION</span></div><p id="original-request-text"></p></div><div class="requirement-list" id="requirement-list"></div></div>
+
+        <div class="tab-panel" id="panel-questions"><div class="section-intro"><div><span class="panel-kicker">ADAPTIVE CLARIFICATION</span><h2>Ask what matters next.</h2><p>Questions are ranked by impact, dependency importance, uncertainty and blockers. Answer one to update the project state.</p></div><div class="question-tools"><div class="questions-summary" id="question-summary"></div><button class="secondary-button" id="copy-questions">Copy questions</button></div></div><div class="question-list" id="question-list"></div><div class="empty-state hidden" id="no-questions"><div class="empty-check">✓</div><h3>All current decisions are confirmed</h3><p>Review the project brief and verify it with the client before treating it as agreed scope.</p><button class="secondary-button" data-open-tab="brief">Open project brief</button></div></div>
+
+        <div class="tab-panel" id="panel-dependencies"><div class="section-intro"><div><span class="panel-kicker">NETWORKX DEPENDENCY MODEL</span><h2>Decisions are connected.</h2><p>Arrows show likely decision dependencies to review. They are prompts for human validation—not automatic project facts.</p></div><div class="graph-legend"><span><i class="dot confirmed-dot"></i> Confirmed</span><span><i class="dot unclear-dot"></i> Unclear</span><span><i class="dot missing-dot"></i> Missing</span><span class="edge-key"><i class="edge-sample workflow-sample"></i> Workflow</span><span class="edge-key"><i class="edge-sample verification-sample"></i> Verification</span></div></div><div class="panel-card graph-card"><div class="graph-canvas" id="graph-canvas"></div><div class="graph-footnote">Edges are generated from transparent template relationships. Edit or reject a recommendation by changing the requirement or its answer.</div></div><div class="dependency-list" id="dependency-list"></div></div>
+
+        <div class="tab-panel" id="panel-brief"><div class="section-intro"><div><span class="panel-kicker">WORKING PROJECT BRIEF</span><h2>A scope your team can review.</h2><p>Confirmed details stay separate from open decisions. Suggested tests are draft prompts—not accepted criteria until the client confirms them.</p></div><div class="brief-actions"><button class="secondary-button" id="copy-brief">Copy</button><button class="primary-button small" id="download-brief">↓ Download .md</button></div></div><div class="brief-grid"><div class="brief-editor panel-card"><div class="editor-top"><div><strong>Editable brief</strong><small>Changes here are for export; source decisions remain in the requirements register.</small></div><span class="save-indicator" id="brief-save-indicator">READY</span></div><textarea id="brief-editor" spellcheck="true"></textarea><div class="editor-footer"><span>Markdown supported</span><span id="brief-counts">0 confirmed · 0 open</span></div></div><div class="brief-side"><div class="panel-card"><span class="panel-kicker">SCOPE GUARDRAIL</span><h3>What counts as agreed?</h3><p>Only requirements with status <b>Confirmed</b> appear in the confirmed-scope section. “Confirmed” means stated or answered, not signed off; validate the brief with the client before treating it as an agreement. An unanswered or conflicting item stays open.</p><div class="guardrail-example"><span class="status-badge confirmed">CONFIRMED</span><span>Can be included in agreed scope</span></div><div class="guardrail-example"><span class="status-badge missing">TO CONFIRM</span><span>Stays outside approved scope</span></div></div><div class="panel-card"><span class="panel-kicker">TEST TRACEABILITY</span><h3>Requirement → draft checks</h3><div id="acceptance-list" class="acceptance-list"></div></div></div></div></div>
+
+        <div class="tab-panel" id="panel-history"><div class="section-intro"><div><span class="panel-kicker">VERSION CONTROL</span><h2>Keep the context, not just the latest answer.</h2><p>Submit a revised request to compare scope changes. Contradictory answers stay visible until a person resolves them.</p></div><span class="revision-count" id="history-revision-count">REVISION 01</span></div><div class="panel-card revise-card"><div><strong>Update the original request</strong><p>Paste a revised version to detect added, changed and removed statements.</p></div><textarea id="revise-text" placeholder="Paste the updated client request here..."></textarea><div class="revise-footer"><span class="muted-small">Existing history is retained for unchanged requirements; changed scope is reopened for confirmation.</span><button class="primary-button small" id="revise-button">Compare revision →</button></div></div><div class="history-layout"><div class="panel-card"><div class="panel-title"><div><span class="panel-kicker">SCOPE CHANGE LOG</span><h3>Detected request changes</h3></div></div><div id="scope-change-list"></div></div><div class="panel-card"><div class="panel-title"><div><span class="panel-kicker">ACTIVITY</span><h3>Decision timeline</h3></div></div><div id="activity-list"></div></div></div></div>
+      </section>
+      <footer class="app-footer"><span>CLARIFYPATH <b>·</b> CODECRAFTERS INDIA 2026</span><span>Human-controlled decisions. No assumptions passed off as facts.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="loading-overlay hidden" id="loading-overlay"><div class="loader"></div><strong id="loading-title">Reading the request…</strong><span id="loading-subtitle">Checking evidence and unresolved decisions</span></div>
+  <script src="/app.js"></script>
+</body>
+</html>
