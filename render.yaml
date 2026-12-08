@@ -2,6 +2,7 @@ services:
   - type: web
     name: clarifypath-round2
     runtime: docker
+    plan: free
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
